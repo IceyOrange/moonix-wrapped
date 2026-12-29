@@ -4,7 +4,7 @@
 
 将仓库内完整的 [moonix-wrapped](../) 目录复制到支持 Agent Skills 的客户端。以 Codex 项目为例，安装后文件应位于 `.agents/skills/moonix-wrapped/SKILL.md`。保留同级的 `agents`、`assets`、`examples`、`references` 和 `scripts` 目录。更新旧安装时请检查客户端是否仍启用了旧副本，以免出现两个入口。
 
-安装后新开对话，试着说「用 Moonix Wrapped 的虚构示例给我看看效果」。生成个人报告另需已授权的 Moonix 只读连接，或用户提供的导出。安装 Skill 本身不会连接账号。仅有会议摘要时通常无法判断哪些话属于本人。
+安装后新开对话，试着说「用 Moonix Wrapped 的虚构示例给我看看效果」。安装 Skill 本身不会连接账号。生成个人报告前，先[选择记录来源](../SKILL.md#选择记录来源)。可以使用 Moonix 或其他录音产品的已授权连接，也可直接提供导出。仅有会议摘要时通常无法判断哪些话属于本人。
 
 ## 构建报告
 
