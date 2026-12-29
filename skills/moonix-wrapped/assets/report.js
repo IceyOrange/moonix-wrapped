@@ -1,4 +1,4 @@
-/* Meeting Wrapped renderer 1.7.0. Data is text, never HTML. No network requests. */
+/* Moonix Wrapped renderer 1.7.0. Data is text, never HTML. No network requests. */
 (()=>{'use strict';
 const music=document.getElementById('canon');
 let automatic=true;
@@ -22,7 +22,7 @@ function metric(host,m){const a=E('article','stat'),label=E('span','meta',plain(
 function bindTabs(tablist,buttons,panels,onSelect){const select=index=>{buttons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===index));b.tabIndex=i===index?0:-1;panels[i].hidden=i!==index});onSelect?.(index)};buttons.forEach((b,i)=>{b.addEventListener('click',()=>select(i));b.addEventListener('keydown',ev=>{let n;if(ev.key==='ArrowRight')n=(i+1)%buttons.length;else if(ev.key==='ArrowLeft')n=(i+buttons.length-1)%buttons.length;else if(ev.key==='Home')n=0;else if(ev.key==='End')n=buttons.length-1;if(n!==undefined){ev.preventDefault();select(n);buttons[n].focus()}})});select(0);return select}
 function tabButton(label,id,panel){const b=E('button','',label);b.id=id;b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls',panel.id);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',id);return b}
 if(d.meta.demo){const banner=P('虚构演示数据 · 仅用于检验版式，不代表任何真实用户','demo-banner');document.body.prepend(banner)}
-document.title=d.meta.title||'Meeting Wrapped';document.getElementById('report-date').textContent='截至 '+d.meta.cutoff;
+document.title=d.meta.title||'Moonix Wrapped';document.getElementById('report-date').textContent='截至 '+d.meta.cutoff;
 // Capture the unrendered report once. Do not serialize UI state or open dialogs.
 const original='<!doctype html>\n'+document.documentElement.outerHTML;
 const printButton=document.querySelector('.print');

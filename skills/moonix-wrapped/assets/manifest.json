@@ -2,9 +2,9 @@
   "version": "1.7.0",
   "sha256": {
     "canon.mp3": "eccb1294641aa60bc353c11997046307a4473300e018ded3c036a49dbe90fd90",
-    "report.css": "f93e518284c1814f20b3d2fb8ce6681f9e3d4f40898951878f89d1f8072f5cdc",
-    "report.js": "ccf89e772b25a94704439dc34fc34a83dfdb383e9e3e51bf4bb997ade4e8084e",
-    "report.template.html": "97dd40b7c09b2678d0f6dc2a2de8d9995d9ebbb64e346a58aedf1a4d1cddf859",
+    "report.css": "23de5faaed44f128ce3e7fafc68e86e08bcdd4ba2552d2ddc1babd8d68015a33",
+    "report.js": "79461034ba239b2fddbbe0448e90bc96c4d9f0abd4f362e13edce44186c03291",
+    "report.template.html": "5735127e136cd9e9a601f4618f364263963d847355ccae52c5abbb40053f921e",
     "fonts/wrapped-serif.woff": "3e1f9c9866839e143a4288cc168fdb4ba95e72617350b1cbd5f5576fa2db96ba",
     "fonts/wrapped-sans.woff": "fe9a8b24c7bb17808c7a07c1bb601b718051e59a39a52ebd4433c2cae88a458d",
     "fonts/OFL.txt": "b81c96a0728cc2870bf52e2068d591b4466633c59485b7ee01c6c8d96dcf41a6",

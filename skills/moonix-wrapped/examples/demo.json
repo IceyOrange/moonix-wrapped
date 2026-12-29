@@ -1,8 +1,8 @@
 {
   "meta": {
     "displayName": "示例用户",
-    "title": "Meeting Wrapped · 虚构演示",
-    "range": "2026.05.01—2026.08.15",
+    "title": "Moonix Wrapped · 虚构演示",
+    "range": "2026.07.01—2026.08.15",
     "cutoff": "2026.08.15",
     "timezone": "Asia/Shanghai",
     "demo": true
@@ -18,7 +18,7 @@
     "durationBasis": "savedAudio",
     "importedAudio": {
       "hours": "1.2",
-      "note": "虚构导入音频已计入。",
+      "note": "虚构导入音频为外部内容，单列，不计入录音累计时长。",
       "seconds": 4320
     },
     "recordingSeconds": 16200
@@ -34,10 +34,11 @@
         "key": "EI",
         "letter": "E",
         "title": "在交流中，把想法展开。",
-        "description": "你邀请大家边举例边理清问题。",
+        "description": "示例用户主动连接不同人的问题。",
         "note": "本维度只使用虚构的演示描述。",
         "sourceIds": [
-          "demo-1"
+          "demo-1",
+          "demo-2"
         ],
         "evidence": [
           {
@@ -62,10 +63,11 @@
         "key": "SN",
         "letter": "N",
         "title": "从具体问题，想到新的组织方式。",
-        "description": "你把检索和分类连在了一起。",
+        "description": "示例内容把分类和检索连接成一套方法。",
         "note": "本维度只使用虚构的演示描述。",
         "sourceIds": [
-          "demo-1"
+          "demo-1",
+          "demo-2"
         ],
         "evidence": [
           {
@@ -122,9 +124,10 @@
         "key": "TF",
         "letter": "T",
         "title": "你会追问：这个判断，凭什么？",
-        "description": "你请大家找同一条反馈，比较两版原型各要花多少时间。",
+        "description": "你提议用同一个任务来检验原型。",
         "note": "本维度只使用虚构的演示描述。",
         "sourceIds": [
+          "demo-1",
           "demo-2"
         ],
         "evidence": [
@@ -166,9 +169,10 @@
         "key": "JP",
         "letter": "P",
         "title": "留住几个值得继续探索的可能。",
-        "description": "你想等两版都试过再做选择。",
+        "description": "示例内容在验证前保留多种方案。",
         "note": "本维度只使用虚构的演示描述。",
         "sourceIds": [
+          "demo-1",
           "demo-2"
         ],
         "evidence": [
@@ -251,7 +255,7 @@
       "sourceIds": [
         "demo-1"
       ],
-      "theme": "反馈怎么找",
+      "theme": "让信息更容易被找到",
       "task": "选一组反馈，试着按主题归类"
     },
     {
@@ -262,7 +266,7 @@
       "sourceIds": [
         "demo-2"
       ],
-      "theme": "反馈怎么找",
+      "theme": "让信息更容易被找到",
       "task": "分别计时，比较查找用时"
     }
   ],
@@ -275,7 +279,7 @@
     },
     {
       "label": "录音条数",
-      "value": "36",
+      "value": "6",
       "caption": "演示记录，不等于真实会议场次。"
     },
     {
@@ -292,23 +296,13 @@
   "rhythm": {
     "months": [
       {
-        "label": "5 月",
-        "value": 7,
-        "unit": "条"
-      },
-      {
-        "label": "6 月",
-        "value": 11,
-        "unit": "条"
-      },
-      {
         "label": "7 月",
-        "value": 12,
+        "value": 3,
         "unit": "条"
       },
       {
         "label": "8 月",
-        "value": 6,
+        "value": 3,
         "unit": "条"
       }
     ],
@@ -320,44 +314,44 @@
       },
       {
         "label": "早间",
-        "value": 12,
+        "value": 2,
         "unit": "条"
       },
       {
         "label": "午后",
-        "value": 18,
+        "value": 3,
         "unit": "条"
       },
       {
         "label": "晚间",
-        "value": 6,
+        "value": 1,
         "unit": "条"
       }
     ],
     "week": [
       {
         "label": "周一",
-        "value": 10,
+        "value": 1,
         "unit": "条"
       },
       {
         "label": "周二",
-        "value": 7,
+        "value": 2,
         "unit": "条"
       },
       {
         "label": "周三",
-        "value": 11,
+        "value": 1,
         "unit": "条"
       },
       {
         "label": "周四",
-        "value": 3,
+        "value": 1,
         "unit": "条"
       },
       {
         "label": "周五",
-        "value": 5,
+        "value": 0,
         "unit": "条"
       },
       {
@@ -367,15 +361,15 @@
       },
       {
         "label": "周日",
-        "value": 0,
+        "value": 1,
         "unit": "条"
       }
     ],
     "note": "虚构节奏。月份按实际覆盖范围展示，不作为完整月份比较。",
     "population": "recordings",
-    "recordCount": 36,
-    "timeSampleCount": 36,
-    "durationSampleCount": 36,
+    "recordCount": 6,
+    "timeSampleCount": 6,
+    "durationSampleCount": 6,
     "monthBasis": "startCount",
     "daypartBasis": "startCount",
     "weekBasis": "startCount",
@@ -416,7 +410,7 @@
       "sourceIds": [
         "demo-1"
       ],
-      "note": "虚构演示，比较有时长的音频。",
+      "note": "虚构演示中有时长的6条录音内比较，不包括导入音频。",
       "reflection": "聊的是反馈该怎么分，你却先替以后找不到它的人问了一句。那一个多小时，也许就能换来别人少翻几页。",
       "detailExcerpt": "从要找什么推回去"
     },
@@ -430,108 +424,26 @@
       0,
       0,
       0,
-      12,
+      2,
       0,
       0,
       0,
-      6,
-      6,
-      6,
+      1,
+      1,
+      1,
       0,
       0,
-      6,
+      1,
       0,
       0,
       0,
       0,
       0
-    ],
-    "dailyStarts": [
-      {
-        "date": "2026-05-04",
-        "count": 1
-      },
-      {
-        "date": "2026-05-08",
-        "count": 2
-      },
-      {
-        "date": "2026-05-13",
-        "count": 1
-      },
-      {
-        "date": "2026-05-22",
-        "count": 2
-      },
-      {
-        "date": "2026-05-27",
-        "count": 1
-      },
-      {
-        "date": "2026-06-01",
-        "count": 2
-      },
-      {
-        "date": "2026-06-04",
-        "count": 1
-      },
-      {
-        "date": "2026-06-09",
-        "count": 4
-      },
-      {
-        "date": "2026-06-18",
-        "count": 1
-      },
-      {
-        "date": "2026-06-22",
-        "count": 2
-      },
-      {
-        "date": "2026-06-29",
-        "count": 1
-      },
-      {
-        "date": "2026-07-02",
-        "count": 1
-      },
-      {
-        "date": "2026-07-08",
-        "count": 4
-      },
-      {
-        "date": "2026-07-15",
-        "count": 2
-      },
-      {
-        "date": "2026-07-20",
-        "count": 3
-      },
-      {
-        "date": "2026-07-28",
-        "count": 2
-      },
-      {
-        "date": "2026-08-03",
-        "count": 1
-      },
-      {
-        "date": "2026-08-05",
-        "count": 3
-      },
-      {
-        "date": "2026-08-11",
-        "count": 1
-      },
-      {
-        "date": "2026-08-14",
-        "count": 1
-      }
     ]
   },
   "themes": [
     {
-      "title": "反馈怎么找",
+      "title": "让信息更容易被找到",
       "keywords": [
         "分类",
         "检索",
@@ -561,7 +473,7 @@
       ]
     },
     {
-      "title": "怎么讲清产品价值",
+      "title": "让想法更容易被理解",
       "keywords": [
         "表达",
         "内容",
@@ -614,24 +526,24 @@
     ]
   },
   "share": {
-    "note": "虚构演示，录音与导入音频合计 5.7 小时。",
+    "note": "虚构演示：6 条录音与导入音频合计5.7小时，文本不计时长。",
     "caption": "累计保存的声音，留下值得回看的足迹。"
   },
   "closing": {
-    "message": "快过年了，我想送你一个睡到自然醒的早晨。\n\n醒来先别急着起。伸个懒腰，看看窗外是什么天气。要是太阳好，就慢悠悠地出门喝杯咖啡。要是下雨，那可太好了，正好翻个身，再睡一会儿。\n\n这段时间，你为好多事费了心。辛苦啦。希望新年里，像这样由你自己说了算的早晨能多一些。\n\n还有，咖啡喝到一半，最好刚巧有个你也很想见的人发来消息，问你旁边的位子有没有人。\n\n新年快乐呀。"
+    "message": "有件事我很喜欢。每到年底，跟朋友分别的时候，明明只隔了一两天，就可以很郑重地说一句，明年见。\n\n听起来好像我们已经约好了，明年也要常常见面。\n\n我希望你也有好多这样的约定。有人惦记着跟你看一场电影，有人还欠你一顿饭。等到终于坐在一起，菜还没上齐，你们就已经笑得顾不上看菜单了。\n\n好啦，明年见。"
   },
   "sources": [
     {
       "id": "demo-1",
       "date": "2026.07.08",
       "title": "虚构：产品反馈整理讨论",
-      "excerpt": "虚构演示。我们一人举个例子，边聊边把问题拼起来吧。倒过来想，从要找什么推回去，不就知道怎么分了吗？ 虚构演示。大家各举一例，倒推怎样分类才好找。哪种分法好，得看能不能找回那条反馈。"
+      "excerpt": "演示提案与讨论，不代表真实会议。示例原话：先把问题说清楚，再决定做什么。要不我们从最后一步倒推？先试一遍，再选。 虚构演示。大家各举一例，倒推怎样分类才好找。我们一人举个例子，边聊边把问题拼起来吧。倒过来想，从要找什么推回去，不就知道怎么分了吗？哪种分法好，得看能不能找回那条反馈。"
     },
     {
       "id": "demo-2",
       "date": "2026.08.05",
       "title": "虚构：检索原型验证讨论",
-      "excerpt": "虚构演示。让大家找同一条反馈，用时更短的方案胜出。先把两版都留着，试完再定。"
+      "excerpt": "讨论用一个具体任务检查原型，全部内容用于模板演示。让大家找同一条反馈，用时更短的方案胜出。先把两版都留着，试完再定。"
     },
     {
       "id": "demo-3",
@@ -674,241 +586,40 @@
   ],
   "myQuotes": [
     {
-      "text": "倒过来想，从要找什么推回去，不就知道怎么分了吗？",
+      "text": "先把问题说清楚，再决定做什么。",
       "sourceIds": [
         "demo-1"
       ],
-      "attributionReason": "虚构示例中由本人提出。",
-      "kind": "selfExpression"
+      "kind": "speakerMapped",
+      "attributionReason": "虚构演示中的本人发言。"
     },
     {
-      "text": "让大家找同一条反馈，用时更短的方案胜出。",
-      "sourceIds": [
-        "demo-2"
-      ],
-      "attributionReason": "虚构示例中由本人提出。",
-      "kind": "selfExpression"
-    },
-    {
-      "text": "先把两版都留着，试完再定。",
-      "sourceIds": [
-        "demo-2"
-      ],
-      "attributionReason": "虚构示例中由本人提出。",
-      "kind": "selfExpression"
-    }
-  ],
-  "recall": [
-    {
-      "question": "七月那次聊反馈分类，你提议大家先做什么？",
-      "options": [
-        "先定好标签",
-        "一人举个例子",
-        "先整理文件夹"
-      ],
-      "answer": 1,
-      "explanation": "那天你说，边聊边把问题拼起来。",
+      "text": "要不我们从最后一步倒推？",
       "sourceIds": [
         "demo-1"
       ],
-      "eventExcerpt": "我们一人举个例子，边聊边把问题拼起来吧。"
+      "kind": "speakerMapped",
+      "attributionReason": "虚构演示中的本人发言。"
     },
     {
-      "question": "八月聊到两版原型，你当时提议怎么处理？",
-      "options": [
-        "先把两版都留着",
-        "直接选第一版"
-      ],
-      "answer": 0,
-      "explanation": "你还提出了个比法，找同一条反馈，看看哪版用时更短。",
+      "text": "先试一遍，再选。",
       "sourceIds": [
-        "demo-2"
+        "demo-1"
       ],
-      "eventExcerpt": "先把两版都留着，试完再定。"
+      "kind": "speakerMapped",
+      "attributionReason": "虚构演示中的本人发言。"
     }
   ],
   "reflections": {
-    "hello": "亲爱的你，\n新年快到了，先给你拜个早年。\n这段日子，你在 Moonix 陆续存下了一些录音。平日里，一段话聊完，日子也就跟着往前走了。\n趁着岁末，我把这些声音整理成了一封信，想陪你一起回顾这段时光。",
+    "hello": "亲爱的你，\n见字如面。转眼又快到新年了。\n趁着新旧交替，我把你留在 Moonix 的录音整理了一遍。里面有聊得热闹的时刻，也有随手记下的几句话。\n想请你给自己留一小会儿，咱们慢慢往回看。",
     "personality": "我喜欢你想得这么远。那个还没开口说麻烦的人，已经有人替他想过了。",
     "rhythm": "忙前忙后的日子，辛苦啦。新年也记得给自己留点空闲。",
     "themes": "有些事要惦记好一阵子，才慢慢有了进展。走到这里，也值得为自己高兴一下。",
     "life": "真喜欢你说的那句“刚刚好”。听着就觉得，那一口一定很香。",
     "invites": [
-      "新年第一道题，咱俩倒着解。",
-      "你挑一道难题，我带秒表来。",
-      "选不出来？走，两个都试试。"
+      "先拆一道难题，再拆新年礼物。",
+      "你来想结局，我陪你倒着找路。",
+      "新年第一场小实验，算你一个？"
     ]
-  },
-  "companions": [
-    {
-      "alias": "阿澈",
-      "memory": "我一开口就想讲功能，阿澈总问谁会用。聊着聊着，说明书就有了主角。",
-      "meetings": [
-        {
-          "sourceId": "demo-1",
-          "meetingSeconds": 3600,
-          "exchange": {"replies":12,"characters":2410,"words":1412,"seconds":642},
-          "turns": 20,
-          "markedTurns": 15,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-2",
-          "meetingSeconds": 2700,
-          "exchange": {"replies":9,"characters":1362,"words":787,"seconds":398},
-          "turns": 20,
-          "markedTurns": 16,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-3",
-          "meetingSeconds": 4200,
-          "exchange": {"replies":14,"characters":2098,"words":1196,"seconds":580},
-          "turns": 20,
-          "markedTurns": 17,
-          "selfMarked": true,
-          "partnerMarked": true
-        }
-      ],
-      "dialogue": {"sourceId":"demo-1","first":"self","excerpt":"我：第一句先讲功能，行吗？\n阿澈：先等等，这句话是说给谁听的？","self":"第一句先讲功能，行吗？","partner":"先等等，这句话是说给谁听的？","verified":true,"shareable":true},
-      "dialogues": [
-        {"sourceId":"demo-2","first":"partner","excerpt":"阿澈：如果只能留一句呢？\n我：那就留用户能做什么。","self":"那就留用户能做什么。","partner":"如果只能留一句呢？","verified":true,"shareable":true},
-        {"sourceId":"demo-3","first":"self","excerpt":"我：这回第一句没提产品名。\n阿澈：挺好，终于轮到我当主角了。","self":"这回第一句没提产品名。","partner":"挺好，终于轮到我当主角了。","verified":true,"shareable":true}
-      ],
-      "topic": "产品介绍怎么开头",
-      "duo": "开场白拉锯组"
-    },
-    {
-      "alias": "小乔",
-      "memory": "我说新版好找，小乔按下了秒表。同一条反馈，两版原型，我俩各跑一遍。",
-      "meetings": [
-        {
-          "sourceId": "demo-1",
-          "meetingSeconds": 3600,
-          "exchange": {"replies":10,"characters":1040,"words":637,"seconds":331},
-          "turns": 20,
-          "markedTurns": 15,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-2",
-          "meetingSeconds": 2700,
-          "exchange": {"replies":7,"characters":729,"words":448,"seconds":235},
-          "turns": 20,
-          "markedTurns": 16,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-3",
-          "meetingSeconds": 4200,
-          "exchange": {"replies":9,"characters":944,"words":574,"seconds":299},
-          "turns": 20,
-          "markedTurns": 17,
-          "selfMarked": true,
-          "partnerMarked": true
-        }
-      ],
-      "topic": "两版原型的查找速度",
-      "dialogues": [
-        {"sourceId": "demo-1", "first": "self", "excerpt": "我：我觉得新版更好找。\n小乔：那我开始计时了啊。", "self": "我觉得新版更好找。", "partner": "那我开始计时了啊。", "verified": true, "shareable": true},
-        {"sourceId": "demo-2", "first": "partner", "excerpt": "小乔：换一条，咱俩再跑一次。\n我：你是不是偷记了入口？", "self": "你是不是偷记了入口？", "partner": "换一条，咱俩再跑一次。", "verified": true, "shareable": true},
-        {"sourceId": "demo-3", "first": "self", "excerpt": "我：这次我快了两秒。\n小乔：行，这两秒归你。", "self": "这次我快了两秒。", "partner": "行，这两秒归你。", "verified": true, "shareable": true}
-      ],
-      "duo": "不服就计时组"
-    },
-    {
-      "alias": "南星",
-      "memory": "我负责起名字，南星负责假装忘记。能让人想起来的那个，才算过关。",
-      "meetings": [
-        {
-          "sourceId": "demo-1",
-          "meetingSeconds": 3600,
-          "exchange": {"replies":7,"characters":737,"words":448,"seconds":235},
-          "turns": 20,
-          "markedTurns": 15,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-2",
-          "meetingSeconds": 2700,
-          "exchange": {"replies":5,"characters":527,"words":322,"seconds":171},
-          "turns": 20,
-          "markedTurns": 16,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-3",
-          "meetingSeconds": 4200,
-          "exchange": {"replies":4,"characters":439,"words":259,"seconds":139},
-          "turns": 20,
-          "markedTurns": 17,
-          "selfMarked": true,
-          "partnerMarked": true
-        }
-      ],
-      "topic": "用户反馈的命名",
-      "dialogues": [
-        {"sourceId": "demo-1", "first": "self", "excerpt": "我：这个名字够直白吗？\n南星：等明天，我忘了再搜一次。", "self": "这个名字够直白吗？", "partner": "等明天，我忘了再搜一次。", "verified": true, "shareable": true},
-        {"sourceId": "demo-2", "first": "partner", "excerpt": "南星：我搜的是用户说的那句话。\n我：你当时搜的什么词？", "self": "你当时搜的什么词？", "partner": "我搜的是用户说的那句话。", "verified": true, "shareable": true},
-        {"sourceId": "demo-3", "first": "self", "excerpt": "我：这次记住名字了吗？\n南星：没记住，但一搜就找到了。", "self": "这次记住名字了吗？", "partner": "没记住，但一搜就找到了。", "verified": true, "shareable": true}
-      ],
-      "duo": "人间搜索框"
-    },
-    {
-      "alias": "小满",
-      "memory": "小满拿出一条难分的反馈，我就反问下次会怎么找。我们靠互相出题，把事情想明白。",
-      "meetings": [
-        {
-          "sourceId": "demo-1",
-          "meetingSeconds": 3600,
-          "exchange": {"replies":3,"characters":333,"words":196,"seconds":107},
-          "turns": 20,
-          "markedTurns": 15,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-2",
-          "meetingSeconds": 2700,
-          "exchange": {"replies":4,"characters":426,"words":259,"seconds":139},
-          "turns": 20,
-          "markedTurns": 16,
-          "selfMarked": true,
-          "partnerMarked": true
-        },
-        {
-          "sourceId": "demo-3",
-          "meetingSeconds": 4200,
-          "exchange": {"replies":5,"characters":540,"words":322,"seconds":171},
-          "turns": 20,
-          "markedTurns": 17,
-          "selfMarked": true,
-          "partnerMarked": true
-        }
-      ],
-      "topic": "跨类别反馈怎么归档",
-      "dialogues": [
-        {"sourceId": "demo-1", "first": "self", "excerpt": "我：这条放两个地方都行吧？\n小满：那你下次会去哪儿找？", "self": "这条放两个地方都行吧？", "partner": "那你下次会去哪儿找？", "verified": true, "shareable": true},
-        {"sourceId": "demo-2", "first": "partner", "excerpt": "小满：等会儿，我先把分类表关了。\n我：这回轮到我出题了。", "self": "这回轮到我出题了。", "partner": "等会儿，我先把分类表关了。", "verified": true, "shareable": true},
-        {"sourceId": "demo-3", "first": "self", "excerpt": "我：你这题有标准答案吗？\n小满：有啊，咱俩都找得到。", "self": "你这题有标准答案吗？", "partner": "有啊，咱俩都找得到。", "verified": true, "shareable": true}
-      ],
-      "duo": "互出难题组"
-    }
-  ],
-  "voiceExtras": [
-    {
-      "text": "今天这杯咖啡刚刚好。下次少磨两秒试试。",
-      "kind": "selfAuthored",
-      "sourceIds": [
-        "demo-4"
-      ],
-      "attributionReason": "虚构样例中的本人随记。"
-    }
-  ]
+  }
 }

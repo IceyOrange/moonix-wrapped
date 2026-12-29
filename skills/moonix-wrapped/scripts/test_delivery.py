@@ -60,3 +60,56 @@ class Delivery(unittest.TestCase):
             check_writing(dict(self.data,closing={'message':' '}))
         self.data['closing']['message']='祝你开心。\n\n祝你开心。\n\n新年快乐。'
         with self.assertRaisesRegex(ValueError,'重复段落'):check_writing(self.data)
+
+
+class PrivateReport(unittest.TestCase):
+    def setUp(self):
+        self.data=json.loads((ROOT/'examples/interactive.json').read_text(encoding='utf-8'))
+
+    def test_private_review_stays_out_of_html_and_citations_still_work(self):
+        old=self.data['sources'][0]['id']
+        private='private-journal-token'
+        data=json.loads(json.dumps(self.data).replace('"'+old+'"','"'+private+'"'))
+        data['persona']['axes'][0]['evidence'][0]['attributionReason']='private-speaker-reason'
+        snapshot=json.dumps(data)
+        scores={}
+        html=build(data,system_fonts=True,scores_out=scores)
+        self.assertEqual(json.dumps(data),snapshot)
+        for marker in (private,'private-speaker-reason','"evidence":','"attributionReason":','"detailExcerpt":'):
+            self.assertNotIn(marker,html)
+        result=json.loads(html.split('<script id="report-data" type="application/json">')[1].split('</script>')[0])
+        refs={s['id']:s for s in result['sources']}
+        self.assertEqual(len(refs),len(data['sources']))
+        for q in result['myQuotes']:
+            self.assertIn(q['text'],refs[q['sourceIds'][0]]['excerpt'])
+        for partner in result['partners']:
+            self.assertTrue(set(partner['sourceIds'])<=refs.keys())
+        for axis in result['persona']['axes']:
+            score=scores[axis['key']]
+            self.assertIn('checks',score)
+            self.assertEqual(axis['score'],{'fillPercent':score['fillPercent']})
+
+    def test_ambiguous_source_is_rejected(self):
+        self.data['sources'].append(self.data['sources'][0].copy())
+        with self.assertRaisesRegex(ValueError,'unique'):
+            build(self.data,system_fonts=True)
+
+    def test_preflight_without_browser_or_output_files(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import subprocess
+        import sys
+        with TemporaryDirectory() as tmp:
+            data=Path(tmp)/'输入.json'
+            command=[sys.executable,'-S',str(ROOT/'scripts/verify_delivery.py'),str(data),'--check-only']
+            def check():
+                data.write_text(json.dumps(self.data),encoding='utf-8')
+                return subprocess.run(command,cwd=tmp,capture_output=True,text=True)
+            ok=check()
+            self.assertEqual(ok.returncode,0,ok.stderr)
+            self.data['reflections']['invites'].pop()
+            bad=check()
+            self.assertNotEqual(bad.returncode,0)
+            self.assertIn('invites',bad.stderr)
+            self.assertNotIn('Traceback',bad.stderr)
+            self.assertEqual(list(Path(tmp).iterdir()),[data])

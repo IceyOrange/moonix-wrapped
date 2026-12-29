@@ -28,36 +28,41 @@ def check_writing(data):
 
 
 def main():
-    parser=argparse.ArgumentParser()
+    parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data',type=Path)
-    parser.add_argument('html',type=Path)
+    target=parser.add_mutually_exclusive_group(required=True)
+    target.add_argument('html',type=Path,nargs='?')
+    target.add_argument('--check-only',action='store_true',
+                        help='Check report inputs offline without a browser or writing any files')
     parser.add_argument('--todos',type=Path)
     parser.add_argument('--account-info',type=Path)
     args=parser.parse_args()
     data=json.loads(args.data.read_text(encoding='utf-8'))
     if args.account_info:
         data=apply_account(data,json.loads(args.account_info.read_text(encoding='utf-8')))
-    try:check_writing(data)
-    except ValueError as exc:raise SystemExit(str(exc))
     pages=json.loads(args.todos.read_text(encoding='utf-8')) if args.todos else None
+    expected=build(data,system_fonts=True,todo_pages=pages)
+    check_writing(data)
     if pages is None and not data['meta'].get('demo') and any(
             task_name(m) for m in data['metrics']):
-        raise SystemExit('Provide --todos for personal task counts or omit unverified metrics.')
+        raise SystemExit('请提供 --todos 对应的完整个人待办分页。无法核对时，请省略两项待办统计。')
     notes=data.get('reflections',{})
     invites=notes.get('invites',[])
     quotes=data.get('myQuotes',[])
     if len([line for line in notes.get('hello','').splitlines() if line.strip()])<3:
-        raise SystemExit('Separate salutation, greeting and reason for writing in reflections.hello')
+        raise SystemExit('请用三行分别填写 reflections.hello 的称呼、问候和来意。')
     if quotes and len(invites)!=len(quotes):
-        raise SystemExit('Give every quote a matching personal invitation in reflections.invites')
+        raise SystemExit('请为 myQuotes 中的每句原话配一条 reflections.invites 邀请语。')
     if any(not t.strip() for t in invites) or len(set(t.strip() for t in invites))!=len(invites):
-        raise SystemExit('Write distinct, nonempty invitations')
+        raise SystemExit('请检查邀请语，不能留空或重复。')
     if not data['meta'].get('demo'):
         for example in ('demo','interactive'):
             sample=json.loads((Path(__file__).resolve().parents[1]/'examples'/(example+'.json')).read_text(encoding='utf-8'))
             if notes['hello']==sample['reflections']['hello'] or set(invites).intersection(sample['reflections']['invites']):
-                raise SystemExit('Replace demo greetings and invitations with original copy for this reader')
-    expected=build(data,system_fonts=True,todo_pages=pages)
+                raise SystemExit('请为本人重写问候与邀请语，避免沿用示例。')
+    if args.check_only:
+        print('输入检查通过。还需生成网页和图片并验收交付文件。')
+        return
     actual=args.html.read_text(encoding='utf-8')
     track=expected.split('src="data:audio/mpeg;base64,',1)[1].split('"',1)[0]
     if 'src="data:audio/mpeg;base64,'+track+'"' not in actual:
@@ -66,7 +71,10 @@ def main():
         if (Path(__file__).resolve().parents[1]/'assets'/key).read_text(encoding='utf-8') not in actual:
             raise SystemExit('Missing or modified '+key)
     def payload(html):
-        return html.split('<script id="report-data" type="application/json">',1)[1].split('</script>',1)[0]
+        start='<script id="report-data" type="application/json">'
+        if html.count(start)!=1:
+            raise ValueError('缺少唯一的报告数据，请用本次输入重新生成网页。')
+        return html.split(start,1)[1].split('</script>',1)[0]
     if payload(actual)!=payload(expected):
         raise SystemExit('Data or calibration differs from the current build')
     from report_bundle import verify
@@ -75,4 +83,8 @@ def main():
 
 
 if __name__=='__main__':
-    main()
+    from zipfile import BadZipFile
+    try:
+        main()
+    except (ValueError, OSError, BadZipFile) as exc:
+        raise SystemExit('检查未通过，'+str(exc)) from None

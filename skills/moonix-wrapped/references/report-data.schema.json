@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/meeting-wrapped/report-data.schema.json",
-  "title": "Meeting Wrapped report data 1.6.0",
+  "$id": "https://example.invalid/moonix-wrapped/report-data.schema.json",
+  "title": "Moonix Wrapped report data 1.6.0",
   "type": "object",
   "properties": {
     "companions": {

@@ -39,6 +39,8 @@ def validate(value,schema,document,path='$'):
 
 def check_references(data):
     ids=[x['id'] for x in data['sources']]
+    if any(not sid.strip() for sid in ids) or len(set(ids))!=len(ids):
+        raise ValueError('Source IDs must be nonempty and unique')
     if len(ids)!=len(set(ids)):raise ValueError('Duplicate source ID')
     def walk(item):
         if isinstance(item,dict):
@@ -485,7 +487,39 @@ def apply_account(data,info):
     return dict(data,meta=dict(data['meta'],displayName=name,demo=False))
 
 
-def build(data,full_fonts=False,logo=None,system_fonts=False,todo_pages=None):
+def reading_data(data):
+    """Keep the reader's citations, but leave private review notes and IDs out of the file."""
+    refs = {source['id']: f'r{n}' for n, source in enumerate(data['sources'], 1)}
+
+    def project(value):
+        if isinstance(value, list):
+            return [project(v) for v in value]
+        if not isinstance(value, dict):
+            return value
+        result = {}
+        for key, item in value.items():
+            if key in ('evidence', 'detailExcerpt'):
+                continue
+            if key == 'sourceIds':
+                result[key] = [refs[sid] for sid in item]
+            elif key == 'score':
+                result[key] = {'fillPercent': item['fillPercent']}
+            else:
+                result[key] = project(item)
+        return result
+
+    visible = project(data)
+    for source in visible['sources']:
+        source['id'] = refs[source['id']]
+    return visible
+
+
+def build(data,full_fonts=False,logo=None,system_fonts=False,todo_pages=None,*,scores_out=None):
+    if not isinstance(data,dict):
+        raise ValueError('报告输入应为 JSON 对象')
+    if not isinstance(data.get('metrics'),list) or not all(
+            isinstance(m,dict) and isinstance(m.get('label'),str) and 'value' in m for m in data['metrics']):
+        raise ValueError('请检查 metrics 数组中的 label 和 value')
     if todo_pages is not None:
         data=with_todos(data,todo_pages)
     else:
@@ -601,6 +635,9 @@ def build(data,full_fonts=False,logo=None,system_fonts=False,todo_pages=None):
         data['topicSummary']=summary
     data['metrics']=[dict(m,value=data['overview']['hours'],unit='小时') if m['label']=='累计音频时长' and 'hours' in data['overview'] else m for m in data['metrics']]
     data=group_progress(data)
+    if scores_out is not None:
+        scores_out.update({a['key']:a['score'] for a in data['persona']['axes']})
+    data=reading_data(data)
     data['letterBlocks']=letter_blocks(data.get('closing',{}))
     fallback=reading_summary(data)
     css=(ROOT/'assets/report.css').read_text(encoding='utf-8');js=(ROOT/'assets/report.js').read_text(encoding='utf-8');template=(ROOT/'assets/report.template.html').read_text(encoding='utf-8')
@@ -631,12 +668,11 @@ def main():
         data=json.loads(args.data.read_text(encoding='utf-8'))
         if args.account_info:
             data=apply_account(data,json.loads(args.account_info.read_text(encoding='utf-8')))
-        result=build(data,args.full_fonts,args.logo,args.system_fonts,json.loads(args.todos.read_text(encoding="utf-8")) if args.todos else None)
+        pages=json.loads(args.todos.read_text(encoding='utf-8')) if args.todos else None
+        scores={} if args.scores else None
+        result=build(data,args.full_fonts,args.logo,args.system_fonts,pages,scores_out=scores)
         publish(args.output,result)
         if args.scores:
-            payload=result.split('<script id="report-data" type="application/json">',1)[1].split('</script>',1)[0]
-            axes=json.loads(payload)['persona'].get('axes',[])
-            scores={a['key']:a['score'] for a in axes}
             args.scores.parent.mkdir(parents=True,exist_ok=True)
             args.scores.write_text(json.dumps(scores,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     except (ValueError,OSError) as e:print('Build failed: '+str(e),file=sys.stderr);return 1

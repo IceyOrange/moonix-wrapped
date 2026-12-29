@@ -17,7 +17,8 @@ def main():
               const moon=document.querySelector('#share-panel-0 .motif');
               window.framesSeen=new Set();
               new MutationObserver(()=>framesSeen.add(moon.querySelector('path').getAttribute('d')))
-                .observe(moon,{childList:true});
+                // paintMoon updates the existing SVG path rather than replacing the element.
+                .observe(moon,{subtree:true,attributes:true,attributeFilter:['d']});
               moon.parentElement.scrollIntoView({block:'center',behavior:'instant'});
             }""")
             page.locator('.share-swatches').scroll_into_view_if_needed()
